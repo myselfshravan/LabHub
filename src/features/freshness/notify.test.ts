@@ -19,6 +19,8 @@ describe('notableChange', () => {
     expect(notableChange(mr({}, 'success'), mr({}, 'success'))).toBeUndefined();
     // A pipeline that started and finished between checks belongs to a different push.
     expect(notableChange(mr({}, 'running'), mr({ pipelineId: 2 }, 'success'))).toBeUndefined();
+    // Unknown statuses that collide with Object.prototype keys are not "finished".
+    expect(notableChange(mr(), mr({}, 'constructor'))).toBeUndefined();
   });
 
   it('reports merge, close and new approvals', () => {

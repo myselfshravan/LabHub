@@ -19,7 +19,7 @@ const ICONS: Record<string, string> = {
 };
 
 export function statusIcon(status: string | null | undefined): string {
-  return status ? (ICONS[status] ?? '') : '';
+  return status && Object.hasOwn(ICONS, status) ? ICONS[status]! : '';
 }
 
 export interface TitleStatus {
