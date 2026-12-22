@@ -44,7 +44,14 @@ export function notableChange(
   const to = next.ciStatus;
   // Same pipeline only: a new push restarting CI isn't news, its result is.
   const samePipeline = prev.fields.pipelineId === next.fields.pipelineId;
-  if (from && to && from !== to && ACTIVE.has(from) && FINISHED[to] && samePipeline) {
+  if (
+    from &&
+    to &&
+    from !== to &&
+    ACTIVE.has(from) &&
+    Object.hasOwn(FINISHED, to) &&
+    samePipeline
+  ) {
     return `${statusIcon(to)} ${subject} ${FINISHED[to]}`;
   }
 
